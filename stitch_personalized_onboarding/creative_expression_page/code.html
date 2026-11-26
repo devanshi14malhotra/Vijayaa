@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vijayaa - Creative Expression &amp; Art Therapy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#E59866",
+            "secondary": "#48C9B0",
+            "background-light": "#FFF8F0",
+            "background-dark": "#1c1022",
+            "soft-lavender": "#E6E6FA",
+            "warm-sand": "#F4A460",
+            "deep-teal": "#008080",
+            "off-white": "#FAF9F6",
+            "charcoal-grey": "#36454F",
+          },
+          fontFamily: {
+            "display": ["Epilogue", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-charcoal-grey dark:text-off-white">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-7xl flex-1">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-orange-200 px-6 sm:px-10 py-3 bg-white/70 backdrop-blur-sm rounded-xl mb-4">
+<a href="/personalized_dashboard/code.html" class="flex items-center gap-3 text-charcoal-grey dark:text-off-white cursor-pointer">
+<div class="size-7 text-teal-600">
+<span class="material-symbols-outlined text-3xl">spa</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-orange-600">Vijayaa Creative</h2>
+</a>
+<div class="flex items-center gap-4">
+<a class="text-sm font-semibold text-slate-700 hover:text-orange-600 transition hidden sm:inline" href="/personalized_dashboard/code.html">Dashboard</a>
+<a class="text-sm font-semibold text-slate-700 hover:text-orange-600 transition hidden sm:inline" href="/mindfulness_prompts_page/code.html">Mindfulness</a>
+<a class="text-xs font-bold text-orange-600 hover:underline px-3 py-1.5 rounded-lg bg-orange-100/70" href="/personalized_dashboard/code.html">&larr; Dashboard</a>
+<a href="/" class="flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-orange-100 text-orange-600" title="Home Hub">
+<span class="material-symbols-outlined text-lg">apps</span>
+</a>
+</div>
+</header>
+<main class="mt-8 px-2 sm:px-4">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 p-4 text-sm sm:text-base">
+<a class="text-charcoal-grey/60 dark:text-off-white/60 font-medium leading-normal hover:text-orange-600" href="/personalized_dashboard/code.html">Dashboard</a>
+<span class="text-charcoal-grey/60 dark:text-off-white/60 font-medium leading-normal">/</span>
+<a class="text-charcoal-grey/60 dark:text-off-white/60 font-medium leading-normal hover:text-orange-600" href="/mental_health_module/code.html">Mental Health Sanctuary</a>
+<span class="text-charcoal-grey/60 dark:text-off-white/60 font-medium leading-normal">/</span>
+<span class="text-orange-600 font-semibold leading-normal">Creative Expression</span>
+</div>
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<h1 class="text-charcoal-grey dark:text-off-white text-3xl sm:text-4xl font-black leading-tight tracking-[-0.033em]">Creative Expression: Find Your Calm</h1>
+<p class="text-charcoal-grey/80 dark:text-off-white/80 text-base font-normal leading-normal">Unwind and express yourself through color, words, and music.</p>
+</div>
+</div>
+<!-- SegmentedButtons -->
+<div class="flex px-4 py-3">
+<div class="flex h-12 flex-1 items-center justify-center rounded-xl bg-soft-lavender/50 dark:bg-charcoal-grey/30 p-1 w-full max-w-lg mx-auto">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-off-white has-[:checked]:dark:bg-charcoal-grey/80 has-[:checked]:shadow-md has-[:checked]:text-deep-teal text-charcoal-grey/80 dark:text-off-white/80 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">Coloring</span>
+<input checked="" class="invisible w-0" name="activity-tab" type="radio" value="Coloring"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-off-white has-[:checked]:dark:bg-charcoal-grey/80 has-[:checked]:shadow-md has-[:checked]:text-deep-teal text-charcoal-grey/80 dark:text-off-white/80 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">Journaling</span>
+<input class="invisible w-0" name="activity-tab" type="radio" value="Journaling"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-off-white has-[:checked]:dark:bg-charcoal-grey/80 has-[:checked]:shadow-md has-[:checked]:text-deep-teal text-charcoal-grey/80 dark:text-off-white/80 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">Music</span>
+<input class="invisible w-0" name="activity-tab" type="radio" value="Music"/>
+</label>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="mt-6 p-2 sm:p-4 rounded-xl bg-soft-lavender/40 dark:bg-charcoal-grey/20">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Interactive Canvas & Tools -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<!-- Canvas -->
+<div class="relative w-full aspect-square bg-off-white dark:bg-background-dark/50 rounded-xl shadow-lg flex items-center justify-center p-4">
+<img alt="An intricate black and white mandala pattern on a white background, ready for coloring." class="max-w-full max-h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACXkHn3tDIzk9FaoSinaq9rpAeTdxo_lv4gcXjZb626MPwCFTMXe-fy2v1MPNvdZ8mLRFfRmfJLL1tV80HPmo8CcY32wqJMi5GhEJA7eHLlWb3Ino0oM1H1G_X3E6MmVeEU4gnIuAGkNnkK0-xEuuvZxWmmmnu-PSQFmHaRrarhsHg303kr2OrxobgELI-hupRZTz06YbLJ7po_7T9v5OSvlPK6QjUvJtYajD-MmGbw9ehg8K9PJPgy5qP6L-9SNvEeUAG6mfj"/>
+</div>
+<!-- Tool Selector -->
+<div class="flex items-center justify-between gap-4 p-3 bg-off-white dark:bg-charcoal-grey/50 rounded-xl shadow-sm">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-soft-lavender dark:hover:bg-charcoal-grey/80 text-charcoal-grey/80 dark:text-off-white/80 transition-colors" title="Fill">
+<span class="material-symbols-outlined">format_color_fill</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-soft-lavender dark:hover:bg-charcoal-grey/80 text-charcoal-grey/80 dark:text-off-white/80 transition-colors" title="Brush">
+<span class="material-symbols-outlined">brush</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-soft-lavender dark:hover:bg-charcoal-grey/80 text-charcoal-grey/80 dark:text-off-white/80 transition-colors" title="Eraser">
+<span class="material-symbols-outlined">ink_eraser</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-soft-lavender dark:hover:bg-charcoal-grey/80 text-charcoal-grey/80 dark:text-off-white/80 transition-colors" title="Undo">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-lg hover:bg-soft-lavender dark:hover:bg-charcoal-grey/80 text-charcoal-grey/80 dark:text-off-white/80 transition-colors" title="Redo">
+<span class="material-symbols-outlined">redo</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center overflow-hidden rounded-lg h-10 px-4 bg-warm-sand/20 text-warm-sand-darker text-sm font-bold leading-normal tracking-[0.015em] hover:bg-warm-sand/40 transition-colors">
+<span class="material-symbols-outlined text-base">save</span>
+<span class="truncate hidden sm:inline">Save</span>
+</button>
+<button class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center overflow-hidden rounded-lg h-10 px-4 bg-deep-teal text-off-white text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-base">share</span>
+<span class="truncate hidden sm:inline">Share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Color Palette & Templates -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<!-- Color Palette -->
+<div class="p-4 bg-off-white dark:bg-charcoal-grey/50 rounded-xl shadow-sm">
+<h3 class="font-bold text-charcoal-grey dark:text-off-white mb-3">Color Palette</h3>
+<div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2">
+<div class="aspect-square rounded-full bg-red-400 cursor-pointer ring-2 ring-offset-2 dark:ring-offset-charcoal-grey/50 ring-deep-teal"></div>
+<div class="aspect-square rounded-full bg-orange-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-yellow-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-green-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-teal-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-cyan-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-blue-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-indigo-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-purple-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-fuchsia-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-pink-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-rose-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-gray-600 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full bg-gray-400 cursor-pointer hover:ring-2 ring-deep-teal/50"></div>
+<div class="aspect-square rounded-full border-2 border-dashed border-charcoal-grey/40 dark:border-off-white/40 flex items-center justify-center cursor-pointer hover:bg-soft-lavender/50 transition-colors">
+<span class="material-symbols-outlined text-charcoal-grey/60 dark:text-off-white/60">add</span>
+</div>
+</div>
+</div>
+<!-- Template Gallery -->
+<div class="p-4 bg-off-white dark:bg-charcoal-grey/50 rounded-xl shadow-sm flex-grow">
+<h3 class="font-bold text-charcoal-grey dark:text-off-white mb-3">Templates</h3>
+<div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-3">
+<div class="aspect-square bg-white dark:bg-background-dark/30 rounded-lg p-1 cursor-pointer ring-2 ring-deep-teal ring-offset-2 dark:ring-offset-charcoal-grey/50">
+<img class="w-full h-full object-contain" data-alt="Intricate floral mandala design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpHfVcpi-1pFhy27lYOGjpYUGcRXwCA89xzTFDJ4xUuCOCmdV_SxN_gXodSFTIJeIxm8IiQ4OelGIyevTXRqtdISh5mwwXQC69Z-mzwO_iFbVCUV2kAKc31Mrou9ujh2XtjUEQaaVT2icODidS4Ib15-60vcH3KkKykY3jlckDJ7_NC-sD7kDsWRVsfSQwqYqS2j3SkmrRdUZOotbjJCXkXX-IspwpS-XrQL-fVdGsJd3cA6Be0OAgTjkP5sGk7VMY3uZVKLwn"/>
+</div>
+<div class="aspect-square bg-white dark:bg-background-dark/30 rounded-lg p-1 cursor-pointer hover:ring-2 ring-deep-teal/50 transition-all">
+<img class="w-full h-full object-contain" data-alt="Geometric mandala design with sharp angles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxueVUuO_oUClZhXozqqWYiA1P_OzR0sK_B1ZyZA51mayMwTf3rLU9tL_L2XekouGZiZtLy9WZWQBB4ExC6DH9TatBYhaLOI-c1et5-rQIwogjichw0-OF3gm0Z22_R7LWiRqoqopkQFZ1tq6a-wsigVdFRYVYkdrYaIS__acsfa2xvihDxBWKERO25i8vnt7KZ4rgJ0X0S_IZb6569-Iz_U-Qd9N-L3au9C-HdlyjktBS1IkfwKFIR1AgnSRo9Wkut560hrfL"/>
+</div>
+<div class="aspect-square bg-white dark:bg-background-dark/30 rounded-lg p-1 cursor-pointer hover:ring-2 ring-deep-teal/50 transition-all">
+<img class="w-full h-full object-contain" data-alt="Simple, open-petal mandala design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANVmfAr43NLkmZAbHBdl6pmZi2H8ElcFrwoQr-9WwvfjKSIzXUmFRyPVaNsptwyjcEasQdmlwl4XvbwUhVu60nemwQ3BNwizl7jcSfJGGFwnkPrbF0ulwYLsmS7hBmTvTq9A52AYX9P6Yud2cW_mXDc-dJb9ypls1nOQ-18Kl1U-BLDOaHU5xNLPuhru7qPzAWX4gItyw5h0GTJNQbwWstqQh_gda64VFkTn7yI8afn24_NlkpPCe7EmcQ6PM_jyebd-7_wGeN"/>
+</div>
+<div class="aspect-square bg-white dark:bg-background-dark/30 rounded-lg p-1 cursor-pointer hover:ring-2 ring-deep-teal/50 transition-all">
+<img class="w-full h-full object-contain" data-alt="A lotus flower inspired mandala design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpVD6ISnwHmX6mOAhZavLGyH9cdY8qnof7SZsV0q_wn_pubHA25CoharatFG_nFf8f8mTmteD8mfeohHWU5zc5N_WWjaMo-yhD5XoaVGQ5jHVbF_PDCQYF3oRDECOaP6fDQAArq-8pd6xNTgibiNyPvVbz7KTXXQfjo61OM2EoffxIfoylwfLBhkApvl2H_8QSCbhrtx2i7tsEzBA1CKkkbWAZ1gsNn4p_2F8gl5rpZ9j7TbDS-1oPppezgzHLTKhbr8Cje4Me"/>
+</div>
+<div class="aspect-square bg-white dark:bg-background-dark/30 rounded-lg p-1 cursor-pointer hover:ring-2 ring-deep-teal/50 transition-all">
+<img class="w-full h-full object-contain" data-alt="Mandala design with paisley-like elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQjtOl1caYNqhp8VAO5M50M2AZ-8xvvKHIZeu79MG4freMrJB7XNgWzFEsipvtfmCcFl30QUNBqoaQSOy6XND13KPhMUjRtv4OWP2FmIEsGJopx3QgDw8_KUXeYB2gXrIYZKwrlV7bcsXCG39D_dR-Lz_a8Jlj32z5aBot9G0UX5YGYU3b9nJkIwr-9dD2eebfx81aEHUIEE8uboBCsQ9bKSv1k9kGELS7As8jSdiKxRtNhWHa3z2Q5xHdAcAsLVnOrohaUJoj"/>
+</div>
+<div class="aspect-square bg-white dark:bg-background-dark/30 rounded-lg flex items-center justify-center cursor-pointer border-2 border-dashed border-charcoal-grey/20 dark:border-off-white/20 hover:bg-soft-lavender/50 transition-colors">
+<span class="material-symbols-outlined text-charcoal-grey/40 dark:text-off-white/40">add_photo_alternate</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>

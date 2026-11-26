@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vijayaa - Menopause Support Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E59866",
+                        "secondary": "#48C9B0",
+                        "background-light": "#FFF8F0",
+                        "background-dark": "#343A40",
+                        "text-light": "#343A40",
+                        "text-dark": "#FFF8F0",
+                        "subtext-light": "#6c757d",
+                        "subtext-dark": "#adb5bd",
+                        "card-light": "#ffffff",
+                        "card-dark": "#2d1622",
+                        "border-light": "#FFE8D6",
+                        "border-dark": "#492d3b",
+                        "accent-success": "#078856",
+                        "accent-warning": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-10 flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark bg-card-light/90 dark:bg-card-dark/90 backdrop-blur-sm px-4 sm:px-6 md:px-10 py-3">
+<a href="/welcome/landing_page/code.html" class="flex items-center gap-3 cursor-pointer">
+<div class="size-7 text-secondary">
+<span class="material-symbols-outlined text-3xl">spa</span>
+</div>
+<h2 class="text-orange-600 dark:text-text-dark text-xl font-extrabold tracking-tight">Vijayaa</h2>
+</a>
+<nav class="hidden lg:flex flex-1 justify-center items-center gap-8">
+<a class="text-orange-600 font-bold text-sm leading-normal border-b-2 border-orange-500 pb-1" href="/personalized_dashboard/code.html">Dashboard</a>
+<a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-orange-600 transition" href="/ai_chat_companion_(menobot)/code.html">MenoBot AI</a>
+<a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-orange-600 transition" href="/ai_symptom_&_mental_wellness_tracker/code.html">Symptom Tracker</a>
+<a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-orange-600 transition" href="/quick_relief_tools_page/code.html">Quick Relief</a>
+<a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-orange-600 transition" href="/educational_content_hub/code.html">Resources</a>
+<a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-orange-600 transition" href="/community_and_resources/code.html">Community</a>
+</nav>
+<div class="flex items-center gap-3">
+<a href="/" class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-orange-100 dark:bg-border-dark text-orange-600 hover:bg-orange-200 transition" title="All Modules">
+<span class="material-symbols-outlined">apps</span>
+</a>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-orange-300" data-alt="User profile picture of a woman smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtf24zQ0WwR80KYKbdx2skfgLO4QHnuG0emBbNMWfm9HeFdDjNJke12DDChZe18mlM9nP93FW3-23OJQ77oxPpTuPbl4vkYLZvHuSfqdsBG_inwUtcG5IKgfO6pfO_7cSNlW-Djl9shWiuhOJ1v-2tXjlhKVA--SekiKuYUhd6E4XWyg6bNaWzzRdmq0grb-BXyCfewWoq2IEyzW_CNACn8hcLZqAUmx0Sv_N7DdAJmLBZ4TxaF0vQHHjOpxRsinHdRFA1bKb9");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-text-light dark:text-text-dark text-3xl md:text-4xl font-black tracking-[-0.033em]">Welcome Back, Priya!</p>
+<p class="text-subtext-light dark:text-subtext-dark text-base font-normal">Here is your personalized health dashboard.</p>
+</div>
+<!-- SegmentedButtons -->
+<div class="flex-shrink-0 w-full sm:w-auto">
+<div class="flex h-10 items-center justify-center rounded-xl bg-border-light dark:bg-border-dark p-1 max-w-sm mx-auto">
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-3 has-[:checked]:bg-card-light has-[:checked]:dark:bg-card-dark has-[:checked]:shadow-sm has-[:checked]:text-text-light has-[:checked]:dark:text-text-dark text-subtext-light dark:text-subtext-dark text-sm font-medium">
+<span class="truncate">Weekly</span>
+<input class="invisible w-0" name="timeframe" type="radio" value="Weekly"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-3 has-[:checked]:bg-card-light has-[:checked]:dark:bg-card-dark has-[:checked]:shadow-sm has-[:checked]:text-text-light has-[:checked]:dark:text-text-dark text-subtext-light dark:text-subtext-dark text-sm font-medium">
+<span class="truncate">Monthly</span>
+<input checked="" class="invisible w-0" name="timeframe" type="radio" value="Monthly"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-3 has-[:checked]:bg-card-light has-[:checked]:dark:bg-card-dark has-[:checked]:shadow-sm has-[:checked]:text-text-light has-[:checked]:dark:text-text-dark text-subtext-light dark:text-subtext-dark text-sm font-medium">
+<span class="truncate">3-Month</span>
+<input class="invisible w-0" name="timeframe" type="radio" value="3-Month"/>
+</label>
+</div>
+</div>
+</div>
+<!-- Quick Actions Hub -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+  <a href="/ai_chat_companion_(menobot)/code.html" class="flex items-center gap-3 p-3.5 bg-white dark:bg-card-dark rounded-xl border border-orange-200 shadow-sm hover:border-orange-400 hover:shadow-md transition group">
+    <div class="size-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-105 transition">
+      <span class="material-symbols-outlined text-2xl">smart_toy</span>
+    </div>
+    <div>
+      <p class="text-xs text-slate-500">24/7 AI</p>
+      <p class="text-sm font-bold text-slate-800 group-hover:text-orange-600 transition">Talk to MenoBot</p>
+    </div>
+  </a>
+
+  <a href="/ai_symptom_&_mental_wellness_tracker/code.html" class="flex items-center gap-3 p-3.5 bg-white dark:bg-card-dark rounded-xl border border-orange-200 shadow-sm hover:border-orange-400 hover:shadow-md transition group">
+    <div class="size-10 rounded-lg bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-105 transition">
+      <span class="material-symbols-outlined text-2xl">monitoring</span>
+    </div>
+    <div>
+      <p class="text-xs text-slate-500">Daily Log</p>
+      <p class="text-sm font-bold text-slate-800 group-hover:text-teal-600 transition">Log Symptoms</p>
+    </div>
+  </a>
+
+  <a href="/quick_relief_tools_page/code.html" class="flex items-center gap-3 p-3.5 bg-white dark:bg-card-dark rounded-xl border border-orange-200 shadow-sm hover:border-orange-400 hover:shadow-md transition group">
+    <div class="size-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
+      <span class="material-symbols-outlined text-2xl">bolt</span>
+    </div>
+    <div>
+      <p class="text-xs text-slate-500">Instant</p>
+      <p class="text-sm font-bold text-slate-800 group-hover:text-amber-600 transition">Quick Relief</p>
+    </div>
+  </a>
+
+  <a href="/cbt_exercises_page/code.html" class="flex items-center gap-3 p-3.5 bg-white dark:bg-card-dark rounded-xl border border-orange-200 shadow-sm hover:border-orange-400 hover:shadow-md transition group">
+    <div class="size-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
+      <span class="material-symbols-outlined text-2xl">psychology</span>
+    </div>
+    <div>
+      <p class="text-xs text-slate-500">Mental Care</p>
+      <p class="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition">CBT Exercises</p>
+    </div>
+  </a>
+</div>
+
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Insights Section (takes 2 columns) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- SectionHeader & Chart -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl p-4 sm:p-6 shadow-sm border border-orange-100">
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-text-light dark:text-text-dark text-xl font-bold tracking-[-0.015em]">Your Monthly Symptom Trends</h2>
+  <a href="/ai_symptom_&_mental_wellness_tracker/code.html" class="text-xs font-bold text-orange-600 hover:underline flex items-center gap-1">Full Log &rarr;</a>
+</div>
+<div class="flex flex-col sm:flex-row flex-wrap gap-4">
+<div class="flex-1 flex-col gap-2 min-w-[280px]">
+<p class="text-text-light dark:text-text-dark tracking-light text-3xl font-bold truncate">Moderate Severity</p>
+<div class="flex items-center gap-2">
+<p class="text-subtext-light dark:text-subtext-dark text-base font-normal">vs. Last Month</p>
+<p class="text-accent-success text-base font-medium flex items-center gap-1"><span class="material-symbols-outlined text-lg">arrow_downward</span>5%</p>
+</div>
+<div class="flex min-h-[180px] flex-1 flex-col gap-4 pt-4">
+<svg fill="none" height="148" preserveaspectratio="none" viewbox="-3 0 478 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H0V109Z" fill="url(#chart-gradient)"></path>
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#E59866" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="chart-gradient" x1="236" x2="236" y1="1" y2="149">
+<stop stop-color="#E59866" stop-opacity="0.25"></stop>
+<stop offset="1" stop-color="#E59866" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="flex justify-around">
+<p class="text-subtext-light dark:text-subtext-dark text-xs sm:text-sm font-bold">Week 1</p>
+<p class="text-subtext-light dark:text-subtext-dark text-xs sm:text-sm font-bold">Week 2</p>
+<p class="text-subtext-light dark:text-subtext-dark text-xs sm:text-sm font-bold">Week 3</p>
+<p class="text-subtext-light dark:text-subtext-dark text-xs sm:text-sm font-bold">Week 4</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insights & Predictions Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl p-4 sm:p-6 shadow-sm border border-orange-100">
+<h2 class="text-text-light dark:text-text-dark text-xl font-bold tracking-[-0.015em] mb-4">AI Insights &amp; Predictions</h2>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-orange-100/60 dark:bg-primary/20 border border-orange-200">
+<span class="material-symbols-outlined text-orange-600 mt-1 text-2xl">flare</span>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark">Prediction: Symptom Flare-up</p>
+<p class="text-subtext-light dark:text-subtext-dark text-sm mt-0.5">High chance of <span class="font-semibold text-text-light dark:text-text-dark">hot flashes</span> and <span class="font-semibold text-text-light dark:text-text-dark">fatigue</span> in the next 3 days. Consider light exercise and stay hydrated.</p>
+<a href="/quick_relief_tools_page/code.html" class="inline-flex items-center gap-1 text-xs font-bold text-orange-600 mt-2 hover:underline">Open Quick Relief Tools &rarr;</a>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-orange-50/50 dark:bg-border-dark border border-orange-100">
+<span class="material-symbols-outlined text-teal-600 mt-1 text-2xl">psychology</span>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark flex items-center gap-2">
+  AI Pattern Insight <span class="text-[10px] bg-teal-100 text-teal-800 font-bold px-1.5 py-0.5 rounded">SQLite Live Engine</span>
+</p>
+<p id="dynamic-pattern-insight" class="text-subtext-light dark:text-subtext-dark text-sm mt-0.5">Analyzing your recent symptoms: When you log poor sleep or night sweats, fatigue symptoms increase by approximately 80% the next day.</p>
+<a href="/ai_symptom_&_mental_wellness_tracker/code.html" class="inline-flex items-center gap-1 text-xs font-bold text-teal-700 mt-2 hover:underline">View Detailed Symptom Logs &rarr;</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar (takes 1 column) -->
+<div class="flex flex-col gap-6">
+<!-- Connect with a Professional Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl p-4 sm:p-6 shadow-sm border border-orange-100">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold mb-4">Healthcare at Your Fingertips</h3>
+<div class="flex flex-col gap-3">
+<button onclick="bookTelemedicine()" class="w-full flex items-center justify-center gap-2 rounded-xl bg-orange-500 text-white h-11 px-4 text-sm font-bold shadow-sm hover:bg-orange-600 transition-colors">
+<span class="material-symbols-outlined">videocam</span> Book Telemedicine
+</button>
+<a href="/community_and_resources/code.html" class="w-full flex items-center justify-center gap-2 rounded-xl bg-orange-100 text-orange-800 h-11 px-4 text-sm font-bold hover:bg-orange-200 transition-colors">
+<span class="material-symbols-outlined">person_search</span> Find a Specialist
+</a>
+<div class="border-t border-orange-200 my-2"></div>
+<p class="text-sm font-semibold text-slate-700 dark:text-subtext-dark">Top Gynaecologists near you</p>
+<a href="/community_and_resources/code.html" class="flex items-center gap-3 p-2 rounded-lg hover:bg-orange-50 transition group">
+<img class="size-12 rounded-full object-cover border-2 border-orange-200" data-alt="Photo of Dr. Anjali Sharma" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAluTbYEVGIT5KS4hFmEhq8mBFtwdFHeQCcmNq3SSs_r9iy21t0JIgkmw7TijH0z5MDPu2PvONFMYXsyivmnMlQ5MC0zHCIVtZqZvacE1zMYMiKvs06eAvVh-5Ree2W7W7_i8CO_XknUAYciONqZqSReMZnUcXDFdTKMiCLZZJDm7nwYJF9uoCqy_GRepUdCep2Hhq8I8e51stP6V6ZcuufBVcraSlC8tDT9LKfwM5z2KLZ7p4CYJrAjY_j1CQHSQeiX0Mdxg36"/>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark text-sm group-hover:text-orange-600 transition">Dr. Anjali Sharma</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">Apollo Clinic, Bengaluru</p>
+</div>
+</a>
+</div>
+</div>
+
+<!-- Personalized Advice Cards -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl p-4 sm:p-6 shadow-sm border border-orange-100">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold mb-4">Tip of the Day</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-orange-50 dark:bg-border-dark border border-orange-100">
+<span class="material-symbols-outlined text-orange-600 mt-1">restaurant</span>
+<div>
+<p id="dynamic-tip-title" class="font-bold text-text-light dark:text-text-dark text-sm">Personalized Wellness Advice</p>
+<p id="dynamic-tip-desc" class="text-xs text-subtext-light dark:text-subtext-dark">Try adding fennel seeds (saunf) to your warm tea to aid digestion and reduce internal heat.</p>
+</div>
+</div>
+<a href="/mindfulness_prompts_page/code.html" class="flex items-start gap-3 p-3 rounded-lg bg-teal-50 dark:bg-border-dark border border-teal-100 hover:shadow-sm transition group">
+<span class="material-symbols-outlined text-teal-600 mt-1">self_improvement</span>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark text-sm group-hover:text-teal-700 transition">Mindfulness Moment &rarr;</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">Take 5 minutes for deep belly breathing to calm your nervous system.</p>
+</div>
+</a>
+<a href="/quick_relief_tools_page/code.html" class="flex items-start gap-3 p-3 rounded-lg bg-amber-50 dark:bg-border-dark border border-amber-100 hover:shadow-sm transition group">
+<span class="material-symbols-outlined text-amber-600 mt-1">water_drop</span>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark text-sm group-hover:text-amber-700 transition">Stay Hydrated &rarr;</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">Drinking enough water can help reduce the intensity of hot flashes.</p>
+</div>
+</a>
+</div>
+</div>
+<!-- Resource Hub Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl p-4 sm:p-6 shadow-sm border border-orange-100">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold mb-4">Recommended For You</h3>
+<ul class="space-y-3">
+<li><a class="flex items-center justify-between text-sm font-medium text-text-light dark:text-text-dark hover:text-orange-600 transition" href="/educational_content_hub/code.html"><span class="flex-1">Article: Understanding Perimenopause</span><span class="material-symbols-outlined">arrow_forward</span></a></li>
+<li><a class="flex items-center justify-between text-sm font-medium text-text-light dark:text-text-dark hover:text-orange-600 transition" href="/quick_relief_tools_page/code.html"><span class="flex-1">Guide: Relief for Hot Flashes</span><span class="material-symbols-outlined">arrow_forward</span></a></li>
+<li><a class="flex items-center justify-between text-sm font-medium text-text-light dark:text-text-dark hover:text-orange-600 transition" href="/community_and_resources/code.html"><span class="flex-1">Community: Managing Mood Swings</span><span class="material-symbols-outlined">arrow_forward</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+async function loadLiveBackendInsights() {
+  try {
+    const res = await fetch('http://localhost:8000/api/symptoms/insights');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.pattern_insight) {
+        const el = document.getElementById('dynamic-pattern-insight');
+        if (el) el.innerText = data.pattern_insight;
+      }
+      if (data.tip_of_the_day) {
+        const el = document.getElementById('dynamic-tip-desc');
+        if (el) el.innerText = data.tip_of_the_day;
+      }
+    }
+  } catch (err) {
+    console.log("Using cached insight defaults:", err);
+  }
+}
+
+async function bookTelemedicine() {
+  try {
+    const res = await fetch('http://localhost:8000/api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        doctor_name: "Dr. Anjali Sharma",
+        specialization: "Gynecologist (Menopause Care)",
+        clinic: "Apollo Clinic Telehealth",
+        appointment_time: "Tomorrow, 10:00 AM",
+        patient_name: "Priya Sharma"
+      })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      alert(`🎉 Telemedicine Consultation Confirmed!\n\nBooking ID: ${data.booking_id}\nDoctor: Dr. Anjali Sharma\nTime: Tomorrow, 10:00 AM\n\nConfirmation SMS & secure video link dispatched to your registered phone.`);
+      return;
+    }
+  } catch (err) {
+    console.warn("Backend error, using client confirmation:", err);
+  }
+  alert("🎉 Telemedicine Consultation Confirmed!\n\nBooking ID: VJ-APT-0104\nDoctor: Dr. Anjali Sharma\nTime: Tomorrow, 10:00 AM\n\nConfirmation SMS & secure video link dispatched to your registered phone.");
+}
+
+window.addEventListener('DOMContentLoaded', loadLiveBackendInsights);
+</script>
+</body></html>

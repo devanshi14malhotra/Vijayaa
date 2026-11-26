@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vijayaa - Mindfulness Prompts &amp; Daily Grounding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#E59866",
+                        "secondary": "#48C9B0",
+                        "background-light": "#FFF8F0",
+                        "background-dark": "#102222",
+                        "text-light": "#333333",
+                        "text-dark": "#FFF8F0",
+                        "text-muted-light": "#618989",
+                        "text-muted-dark": "#a0c0c0"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar Component -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-orange-200 px-4 md:px-10 py-3 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm sticky top-0 z-50">
+<a href="/personalized_dashboard/code.html" class="flex items-center gap-3 text-text-light dark:text-text-dark cursor-pointer">
+<div class="size-7 text-teal-600">
+<span class="material-symbols-outlined text-3xl">spa</span>
+</div>
+<h2 class="text-orange-600 dark:text-text-dark text-xl font-bold leading-tight tracking-[-0.015em]">Vijayaa Mindfulness</h2>
+</a>
+<div class="flex items-center gap-4">
+<a href="/personalized_dashboard/code.html" class="text-sm font-semibold text-slate-700 hover:text-orange-600 transition hidden sm:inline">Dashboard</a>
+<a href="/quick_relief_tools_page/code.html" class="text-sm font-semibold text-slate-700 hover:text-orange-600 transition hidden sm:inline">Quick Relief</a>
+<a href="/cbt_exercises_page/code.html" class="text-sm font-semibold text-slate-700 hover:text-orange-600 transition hidden md:inline">CBT</a>
+<a href="/personalized_dashboard/code.html" class="text-xs font-bold text-orange-600 hover:underline px-3 py-1.5 rounded-lg bg-orange-100/70">&larr; Dashboard</a>
+<a href="/" class="flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-orange-100 text-orange-600" title="Home Hub">
+<span class="material-symbols-outlined text-lg">apps</span>
+</a>
+</div>
+</header>
+<main class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-4xl flex-1 gap-8">
+<!-- Breadcrumbs & PageHeading -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap gap-2">
+<a class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal hover:text-orange-600" href="/personalized_dashboard/code.html">Dashboard</a>
+<span class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal">/</span>
+<a class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal hover:text-orange-600" href="/mental_health_module/code.html">Mental Health Sanctuary</a>
+<span class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal">/</span>
+<span class="text-orange-600 text-sm font-semibold leading-normal">Mindfulness Prompts</span>
+</div>
+<div class="flex flex-wrap justify-between gap-3">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em]">Find Your Calm</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal">Take a moment for yourself with these short, guided practices.</p>
+</div>
+</div>
+</div>
+<!-- Prompt of the Day Section -->
+<div class="flex flex-col gap-4">
+<h2 class="text-text-light dark:text-text-dark text-[22px] font-bold leading-tight tracking-[-0.015em] px-0 pb-0 pt-2">Prompt of the Day</h2>
+<div class="p-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-[0_0_12px_rgba(74,144,152,0.1)] bg-white dark:bg-background-dark/50 border border-primary/20">
+<div class="w-full @xl:w-2/5 bg-center bg-no-repeat aspect-video @xl:aspect-square bg-cover rounded-t-xl @xl:rounded-l-xl @xl:rounded-r-none" data-alt="A serene image of a calm lake at sunrise with lotus flowers." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBrgMohZUhNo7EBwbjam2Xwb5O6mm3UyWxaqhXSvmd662Qns6YhWkn_z2tvwPXTFax4ynVxYgmUWCw5Y7gGztJBhCWJ2ktMq1vsdzb2YNPnfefv5KbXNjuAmmshJj6IZN2kM-KJe2ogxICVz5bSN1bERpZu82BPCHnYUmTa-I-fcPBGMohPEYSta--c7zVEI4ha3Y8jVOyr17xl7sw6uJlOqHgSwZiDI4GpUzfs90n-zDGKt9clzj1bNCmiji29d8RdN4Qu7bnX");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-4 p-6 @xl:p-8">
+<p class="text-2xl font-bold leading-tight tracking-[-0.015em]">Gratitude Reflection</p>
+<div class="flex flex-col gap-4">
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal">Focus on the positive aspects of your life. This short practice helps cultivate a sense of gratitude and well-being.</p>
+<p class="text-primary text-base font-medium leading-normal">3 min | Audio &amp; Text</p>
+</div>
+<div class="flex pt-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-secondary text-white dark:text-text-light text-sm font-bold leading-normal shadow-sm hover:opacity-90 transition-opacity">
+<span class="truncate">Begin Practice</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters & Prompt Library Section -->
+<div class="flex flex-col gap-4">
+<h2 class="text-text-light dark:text-text-dark text-[22px] font-bold leading-tight tracking-[-0.015em] px-0 pb-0 pt-5">Explore All Prompts</h2>
+<div class="flex flex-col md:flex-row gap-4 items-center">
+<div class="w-full md:w-auto flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted-light dark:text-text-muted-dark">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg border-primary/20 bg-white dark:bg-background-dark/50 focus:ring-primary focus:border-primary text-sm" placeholder="Search prompts..." type="text"/>
+</div>
+<div class="w-full md:w-auto flex flex-wrap gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-sm font-medium">All</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-background-dark/50 border border-primary/20 text-sm font-medium text-text-muted-light dark:text-text-muted-dark">Breathing</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-background-dark/50 border border-primary/20 text-sm font-medium text-text-muted-light dark:text-text-muted-dark">Anxiety</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-background-dark/50 border border-primary/20 text-sm font-medium text-text-muted-light dark:text-text-muted-dark">Sleep</button>
+</div>
+</div>
+</div>
+<!-- Prompt Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="p-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_12px_rgba(74,144,152,0.1)] bg-white dark:bg-background-dark/50 border border-primary/20">
+<div class="w-full bg-center bg-no-repeat aspect-[4/3] bg-cover rounded-t-xl" data-alt="Abstract image of gentle breathing waves." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiQBuCGX9PwakKVynQuo5LcRA0jSaf_YkFeHBtpGO21PHru3WjmLmSvV6v1dAtjcOudizQhG1Qg80Oq4hsp_vGOEdLP_6lbqyBDHkCKZ0gy-XEmfS9iuc-uAPWDnwMn_hHF_7Vlcv9nwUqr7arCCBvX21Qd0bUu6EyniE55EwAKIonhIJkRnHkGQi2z9aoYheIyiToK7VW4N8L9YZkbLS11Uk28Qtkk0f_HCCdWQIGHXexTnr13L9h52iKYT2lV4vuylUUnzoM");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-start gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em]">5-Minute Mindful Breathing</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal flex-grow">Center your mind and calm your body with this simple exercise.</p>
+<div class="flex items-center justify-between mt-2">
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal flex items-center gap-2">
+<span class="material-symbols-outlined text-base">timer</span>5 min
+                                        </p>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-base" title="Audio available">graphic_eq</span>
+<span class="material-symbols-outlined text-base" title="Text available">article</span>
+</div>
+</div>
+<button class="w-full mt-2 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium leading-normal hover:opacity-90 transition-opacity">
+<span class="truncate">Start</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_12px_rgba(74,144,152,0.1)] bg-white dark:bg-background-dark/50 border border-primary/20">
+<div class="w-full bg-center bg-no-repeat aspect-[4/3] bg-cover rounded-t-xl" data-alt="A person walking mindfully on a path in a forest." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMEP4GytGhHKEQBHJ8KrFGLVqwIW8zqfiMHVlHN_eXgE-z6ZyBaQsuOewA0Y7Oalix7aVhETlxOJOKG-j2UT71iv-nPr6aySiJrwjWxY98bs9hNdbC9tMYVNJN2k2ZKj3MS3TygIMyq5d_gGgfm_r0zOy1ubL9bRha-Zc1vsIjYilI0ro87eu-5eCT-tC8qr4Jr856s6lCqeYu8XrQcdc5-BYIMX5CqK0JKL8_ooUFNBUNMyWp3K6agg26eMa5aiyXthidOgmJ");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-start gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em]">Mindful Walking</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal flex-grow">Connect with your body and surroundings with this outdoor practice.</p>
+<div class="flex items-center justify-between mt-2">
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal flex items-center gap-2">
+<span class="material-symbols-outlined text-base">timer</span>10 min
+                                        </p>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-base" title="Audio available">graphic_eq</span>
+</div>
+</div>
+<button class="w-full mt-2 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium leading-normal hover:opacity-90 transition-opacity">
+<span class="truncate">Start</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_12px_rgba(74,144,152,0.1)] bg-white dark:bg-background-dark/50 border border-primary/20">
+<div class="w-full bg-center bg-no-repeat aspect-[4/3] bg-cover rounded-t-xl" data-alt="A peaceful starry night sky for sleep meditation." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBbUlKQo_TX-gTMx_RJ6Z9Bwsmj2LV3qIE6-jPdGnh1-hCqHhyNh6YHnJ52XzKSwRSHEWUkXwZrS674ZxO807ktqv9ECS_px7-2Bd8O_Wr99MT73v6yvSRN-7vyvfpjVZ2hXv5CaTSGQ-lQnnvcq9GypB2EByluDOTzeEaTKKFJsyp45DpUSaUUxzhzTyQhD_K5grTNH1f6Qm_o8hW3cwWZm3eWUYCpGJ9_S2glZP6sbmYeAJJwk_oyeYdj8hy2CYmAvcGgV2V8");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-start gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em]">Body Scan for Sleep</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal flex-grow">Relax your body from head to toe to prepare for a restful night.</p>
+<div class="flex items-center justify-between mt-2">
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium leading-normal flex items-center gap-2">
+<span class="material-symbols-outlined text-base">timer</span>8 min
+                                        </p>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-base" title="Audio available">graphic_eq</span>
+<span class="material-symbols-outlined text-base" title="Text available">article</span>
+</div>
+</div>
+<button class="w-full mt-2 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium leading-normal hover:opacity-90 transition-opacity">
+<span class="truncate">Start</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-orange-200 pt-6 mt-6">
+  <a href="/personalized_dashboard/code.html" class="text-sm font-bold text-orange-600 hover:underline">&larr; Back to Dashboard</a>
+  <a href="/cbt_exercises_page/code.html" class="text-sm font-semibold text-teal-700 hover:underline">Explore CBT Exercises &rarr;</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
