@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+build/
+*.tsbuildinfo
+dev-dist/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# local databases / caches
+*.db
+*.sqlite
+__pycache__/
+*.pyc
+
+# uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# assistant / editor files
+CLAUDE.md
+**/CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# project documents (kept local)
+docs/
