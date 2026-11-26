@@ -1,0 +1,684 @@
+// Vijayaa — data model
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────── Enums ───────────────────────────
+
+enum Role {
+  USER
+  DOCTOR
+  ASHA
+  VOLUNTEER
+  ADMIN
+}
+
+enum Language {
+  en
+  hi
+}
+
+enum LifeStage {
+  PRE_MENARCHE // first period on the way
+  MENSTRUATING
+  TRYING_TO_CONCEIVE
+  PREGNANT_POSTPARTUM
+  PERIMENOPAUSE
+  MENOPAUSE
+  SUPPORTER // parents, partners, boys & men, teachers
+}
+
+enum AreaType {
+  URBAN
+  RURAL
+  UNKNOWN
+}
+
+enum ContentStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum FacilityType {
+  PHC
+  CHC
+  DISTRICT_HOSPITAL
+  HOSPITAL
+  CLINIC
+  PHARMACY
+  JAN_AUSHADHI
+  PAD_BANK
+  ANGANWADI
+}
+
+enum AppointmentMode {
+  VIDEO
+  IN_PERSON
+  PHONE
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum EventType {
+  PAD_DRIVE
+  SCHOOL_SESSION
+  HEALTH_CAMP
+  AWARENESS_WALK
+  WEBINAR
+}
+
+enum RequestStatus {
+  OPEN
+  CLAIMED
+  FULFILLED
+  CANCELLED
+}
+
+enum ExerciseKind {
+  YOGA
+  BREATHING
+  CBT
+  MINDFULNESS
+  GROUNDING
+  MOVEMENT
+  JOURNALING
+}
+
+// ─────────────────────────── Accounts ───────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  role         Role     @default(USER)
+  language     Language @default(en)
+  lowDataMode  Boolean  @default(false)
+  avatarColor  String   @default("#0F766E")
+  alias        String   @unique // anonymous display name used in community
+  verified     Boolean  @default(false) // doctors / ASHA verified by admin
+  onboarded    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile        Profile?
+  doctorProfile  DoctorProfile?
+  ashaProfile    AshaWorker?
+  cycles         CycleLog[]
+  dailyLogs      DailyLog[]
+  reminders      Reminder[]
+  chatMessages   ChatMessage[]
+  posts          Post[]
+  comments       Comment[]
+  reactions      Reaction[]
+  reports        Report[]
+  questions      Question[]
+  answers        Answer[]
+  bookmarks      Bookmark[]
+  progress       Progress[]
+  appointments   Appointment[]  @relation("PatientAppointments")
+  reportShares   ReportShare[]  @relation("SharedBy")
+  convMembers    ConversationMember[]
+  messages       Message[]
+  eventsCreated  Event[]        @relation("EventCreator")
+  eventSignups   EventSignup[]
+  padRequests    PadRequest[]   @relation("PadRequester")
+  padClaims      PadRequest[]   @relation("PadVolunteer")
+  callbacks      AshaCallback[] @relation("CallbackRequester")
+  feedback       Feedback[]
+  exerciseDone   ExerciseSession[]
+  notifications  Notification[]
+}
+
+model Profile {
+  id           String    @id @default(cuid())
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  age          Int?
+  gender       String?
+  lifeStage    LifeStage @default(MENSTRUATING)
+  conditions   Json?   // PCOS, ENDOMETRIOSIS, THYROID, ANAEMIA, FIBROIDS ...
+  cycleLength  Int       @default(28)
+  periodLength Int       @default(5)
+  state        String?
+  district     String?
+  city         String?
+  pincode      String?
+  lat          Float?
+  lng          Float?
+  areaType     AreaType  @default(UNKNOWN)
+  goals        Json?   // TRACK_PERIOD, LEARN, MENTAL_WELLNESS, FIND_DOCTOR, COMMUNITY, VOLUNTEER
+  dmOptIn      Boolean   @default(false)
+  updatedAt    DateTime  @updatedAt
+}
+
+// ─────────────────────────── Tracking ───────────────────────────
+
+model CycleLog {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+  flow      String? // LIGHT, MEDIUM, HEAVY, SPOTTING
+  notes     String? @db.Text
+  createdAt DateTime  @default(now())
+
+  @@index([userId, startDate])
+}
+
+model DailyLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       DateTime @db.Date
+  symptoms   Json // { cramps: 0-5, bloating: 0-5, hot_flash: 0-5, ... }
+  mood       Int? // 1-5
+  moods      Json    // CALM, ANXIOUS, IRRITABLE, SAD, HAPPY, ...
+  energy     Int? // 1-5
+  sleepHours Float?
+  sleepQuality Int? // 1-5
+  pain       Int? // 0-10
+  flow       String? // NONE, SPOTTING, LIGHT, MEDIUM, HEAVY
+  discharge  String?
+  water      Int? // glasses
+  exercise   Int? // minutes
+  journal    String? @db.Text
+  moodScore  Float? // -1..1 sentiment from journal
+  moodLabel  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, date])
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // PERIOD, MEDICINE, WATER, LOG, APPOINTMENT, IRON
+  title     String
+  time      String // HH:mm
+  days      Json    // MON..SUN, empty = daily
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String @db.Text
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, read])
+}
+
+// ─────────────────────────── AI companion ───────────────────────────
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String // user | assistant
+  content   String @db.Text
+  provider  String? // groq-1, groq-2, gemini-1, rules
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model AiUsage {
+  id        String   @id @default(cuid())
+  provider  String
+  task      String
+  ok        Boolean
+  latencyMs Int
+  error     String? @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// ─────────────────────────── Content ───────────────────────────
+
+model Module {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  titleEn     String
+  titleHi     String
+  descEn      String @db.Text
+  descHi      String @db.Text
+  icon        String
+  color       String
+  stages      Json
+  order       Int       @default(0)
+  articles    Article[]
+}
+
+model Article {
+  id         String        @id @default(cuid())
+  slug       String        @unique
+  moduleId   String
+  module     Module        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  titleEn    String
+  titleHi    String
+  summaryEn  String @db.Text
+  summaryHi  String @db.Text
+  bodyEn     String @db.Text // markdown
+  bodyHi     String @db.Text
+  readMins   Int           @default(4)
+  tags       Json   
+  reviewedBy String?
+  status     ContentStatus @default(PUBLISHED)
+  order      Int           @default(0)
+  quiz       Json? // [{ qEn, qHi, options:[{en,hi}], answer }]
+  views      Int           @default(0)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  bookmarks  Bookmark[]
+  progress   Progress[]
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, articleId])
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  articleId   String
+  article     Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  completed   Boolean  @default(true)
+  quizScore   Int?
+  completedAt DateTime @default(now())
+
+  @@unique([userId, articleId])
+}
+
+model Myth {
+  id       String @id @default(cuid())
+  mythEn   String @db.Text
+  mythHi   String @db.Text
+  factEn   String @db.Text
+  factHi   String @db.Text
+  category String
+  order    Int    @default(0)
+}
+
+model Exercise {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  kind        ExerciseKind
+  titleEn     String
+  titleHi     String
+  descEn      String @db.Text
+  descHi      String @db.Text
+  durationMin Int
+  forTags     Json    // CRAMPS, PCOS, MENOPAUSE, ANXIETY, SLEEP, BLOATING, BACK_PAIN, HOT_FLASH
+  steps       Json // [{ en, hi, seconds }]
+  icon        String
+  color       String
+  sessions    ExerciseSession[]
+}
+
+model ExerciseSession {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  notes      Json? // CBT thought records etc.
+  createdAt  DateTime @default(now())
+}
+
+// ─────────────────────────── Community ───────────────────────────
+
+model Post {
+  id          String           @id @default(cuid())
+  authorId    String
+  author      User             @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  anonymous   Boolean          @default(true)
+  title       String
+  body        String @db.Text
+  tags        Json   
+  status      ModerationStatus @default(APPROVED)
+  flagReason  String?
+  createdAt   DateTime         @default(now())
+  comments    Comment[]
+  reactions   Reaction[]
+  reports     Report[]
+
+  @@index([createdAt])
+}
+
+model Comment {
+  id        String           @id @default(cuid())
+  postId    String
+  post      Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User             @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  anonymous Boolean          @default(true)
+  body      String @db.Text
+  status    ModerationStatus @default(APPROVED)
+  createdAt DateTime         @default(now())
+}
+
+model Reaction {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String   @default("HUG") // HUG, SAME, HELPFUL
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId, kind])
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  postId     String?
+  post       Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  commentId  String?
+  reporterId String
+  reporter   User     @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  reason     String @db.Text
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model Question {
+  id         String           @id @default(cuid())
+  publicId   String           @unique // e.g. Q-7F3K2
+  askerId    String?
+  asker      User?            @relation(fields: [askerId], references: [id], onDelete: SetNull)
+  body       String @db.Text
+  category   String
+  language   Language         @default(en)
+  status     ModerationStatus @default(PENDING)
+  flagReason String?
+  createdAt  DateTime         @default(now())
+  answers    Answer[]
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  expertId   String
+  expert     User     @relation(fields: [expertId], references: [id], onDelete: Cascade)
+  body       String @db.Text
+  createdAt  DateTime @default(now())
+}
+
+// ─────────────────────────── Care network ───────────────────────────
+
+model DoctorProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization String // Gynaecologist, Endocrinologist, Psychologist, Nutritionist, General Physician
+  qualifications String @db.Text
+  experienceYrs  Int
+  languages      Json   
+  bio            String @db.Text
+  clinicName     String
+  address        String @db.Text
+  city           String
+  state          String
+  lat            Float?
+  lng            Float?
+  fee            Int      @default(0) // INR, 0 = free
+  freeForRural   Boolean  @default(true)
+  teleconsult    Boolean  @default(true)
+  rating         Float    @default(4.7)
+  isSample       Boolean  @default(false)
+  slots          AvailabilitySlot[]
+  appointments   Appointment[]
+  sharedReports  ReportShare[]
+}
+
+model AvailabilitySlot {
+  id        String        @id @default(cuid())
+  doctorId  String
+  doctor    DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  startsAt  DateTime
+  endsAt    DateTime
+  booked    Boolean       @default(false)
+
+  @@index([doctorId, startsAt])
+}
+
+model Appointment {
+  id         String            @id @default(cuid())
+  code       String            @unique // VJ-APT-0001
+  patientId  String
+  patient    User              @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId   String
+  doctor     DoctorProfile     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  slotId     String?           @unique
+  startsAt   DateTime
+  mode       AppointmentMode   @default(VIDEO)
+  status     AppointmentStatus @default(CONFIRMED)
+  reason     String @db.Text
+  roomName   String // Jitsi room
+  doctorNote String? @db.Text
+  createdAt  DateTime          @default(now())
+}
+
+model ReportShare {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation("SharedBy", fields: [userId], references: [id], onDelete: Cascade)
+  doctorId  String
+  doctor    DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  fromDate  DateTime
+  toDate    DateTime
+  note      String? @db.Text
+  createdAt DateTime      @default(now())
+}
+
+model Facility {
+  id        String       @id @default(cuid())
+  name      String
+  type      FacilityType
+  address   String @db.Text
+  district  String
+  state     String
+  lat       Float
+  lng       Float
+  phone     String?
+  hours     String? @db.Text
+  services  Json   
+  freePads  Boolean      @default(false)
+  verified  Boolean      @default(true)
+  isSample  Boolean      @default(false)
+  createdAt DateTime     @default(now())
+
+  @@index([state, district])
+}
+
+model AshaWorker {
+  id        String   @id @default(cuid())
+  userId    String?  @unique
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name      String
+  role      String   @default("ASHA") // ASHA, ANM, AWW
+  phone     String
+  village   String
+  district  String
+  state     String
+  languages Json   
+  isSample  Boolean  @default(false)
+  callbacks AshaCallback[]
+}
+
+model AshaCallback {
+  id          String        @id @default(cuid())
+  requesterId String
+  requester   User          @relation("CallbackRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  ashaId      String?
+  asha        AshaWorker?   @relation(fields: [ashaId], references: [id], onDelete: SetNull)
+  phone       String
+  topic       String @db.Text
+  preferredTime String?
+  status      RequestStatus @default(OPEN)
+  createdAt   DateTime      @default(now())
+}
+
+model Conversation {
+  id        String               @id @default(cuid())
+  kind      String               @default("DIRECT") // DIRECT, CONSULT
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+  members   ConversationMember[]
+  messages  Message[]
+}
+
+model ConversationMember {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastReadAt     DateTime     @default(now())
+
+  @@unique([conversationId, userId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body           String @db.Text
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+// ─────────────────────────── Outreach ───────────────────────────
+
+model Event {
+  id          String        @id @default(cuid())
+  title       String
+  description String @db.Text
+  type        EventType
+  startsAt    DateTime
+  endsAt      DateTime?
+  venue       String @db.Text
+  district    String
+  state       String
+  lat         Float
+  lng         Float
+  capacity    Int           @default(30)
+  padsTarget  Int           @default(0)
+  padsDistributed Int       @default(0)
+  peopleReached   Int       @default(0)
+  creatorId   String
+  creator     User          @relation("EventCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  completed   Boolean       @default(false)
+  isSample    Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  signups     EventSignup[]
+}
+
+model EventSignup {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asRole    String   @default("VOLUNTEER") // VOLUNTEER, ATTENDEE
+  createdAt DateTime @default(now())
+
+  @@unique([eventId, userId])
+}
+
+model PadRequest {
+  id           String        @id @default(cuid())
+  requesterId  String
+  requester    User          @relation("PadRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  forWhom      String // SELF, FAMILY, SCHOOL, VILLAGE, NGO
+  quantity     Int // packs
+  contactName  String
+  phone        String
+  address      String @db.Text
+  district     String
+  state        String
+  lat          Float?
+  lng          Float?
+  note         String? @db.Text
+  status       RequestStatus @default(OPEN)
+  volunteerId  String?
+  volunteer    User?         @relation("PadVolunteer", fields: [volunteerId], references: [id], onDelete: SetNull)
+  fulfilledAt  DateTime?
+  createdAt    DateTime      @default(now())
+}
+
+model GovScheme {
+  id        String   @id @default(cuid())
+  nameEn    String
+  nameHi    String
+  descEn    String @db.Text
+  descHi    String @db.Text
+  eligibilityEn String @db.Text
+  eligibilityHi String @db.Text
+  howEn     String @db.Text
+  howHi     String @db.Text
+  link      String?
+  tags      Json   
+}
+
+model Helpline {
+  id      String  @id @default(cuid())
+  nameEn  String
+  nameHi  String
+  number  String
+  descEn  String @db.Text
+  descHi  String @db.Text
+  urgent  Boolean @default(false)
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  kind      String // SUGGESTION, BUG, CONTENT, PRAISE
+  message   String @db.Text
+  rating    Int?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
